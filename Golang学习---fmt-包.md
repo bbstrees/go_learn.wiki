@@ -1,37 +1,30 @@
-// Print 将参数列表 a 中的各个参数转换为字符串并写入到标准输出中。
-// 非字符串参数之间会添加空格，返回写入的字节数。
-func Print(a ...interface{}) (n int, err error)
-
-// Println 功能类似 Print，只不过最后会添加一个换行符。
-// 所有参数之间会添加空格，返回写入的字节数。
-func Println(a ...interface{}) (n int, err error)
-
-// Printf 将参数列表 a 填写到格式字符串 format 的占位符中。
-// 填写后的结果写入到标准输出中，返回写入的字节数。
-func Printf(format string, a ...interface{}) (n int, err error)
-
-------------------------------
-
-// 功能同上面三个函数，只不过将转换结果写入到 w 中。
-func Fprint(w io.Writer, a ...interface{}) (n int, err error)
-func Fprintln(w io.Writer, a ...interface{}) (n int, err error)
-func Fprintf(w io.Writer, format string, a ...interface{}) (n int, err error)
-
-------------------------------
-
-// 功能同上面三个函数，只不过将转换结果以字符串形式返回。
-func Sprint(a ...interface{}) string
-func Sprintln(a ...interface{}) string
-func Sprintf(format string, a ...interface{}) string
-
-------------------------------
-
-// 功能同 Sprintf，只不过结果字符串被包装成了 error 类型。
-func Errorf(format string, a ...interface{}) error
-
-------------------------------
-
-// 示例
+# fmt包
+***
+### func Print(a ...interface{}) (n int, err error) ###
+> Print 将参数列表 a 中的各个参数转换为字符串并写入到标准输出中。
+>
+> 非字符串参数之间会添加空格，返回写入的字节数。
+***
+### func Println(a ...interface{}) (n int, err error)
+> Println 功能类似 Print，只不过最后会添加一个换行符。
+>
+> 所有参数之间会添加空格，返回写入的字节数。
+***
+### func Printf(format string, a ...interface{}) (n int, err error)
+> Printf 将参数列表 a 填写到格式字符串 format 的占位符中。
+> 填写后的结果写入到标准输出中，返回写入的字节数。
+***
+### func Fprint(w io.Writer, a ...interface{}) (n int, err error)
+### func Fprintln(w io.Writer, a ...interface{}) (n int, err error)
+### func Fprintf(w io.Writer, format string, a ...interface{}) (n int, err error)
+> 功能同上面三个函数，只不过将转换结果写入到 w 中。
+***
+### func Sprint(a ...interface{}) string
+### func Sprintln(a ...interface{}) string
+### func Sprintf(format string, a ...interface{}) string
+> 功能同上面三个函数，只不过将转换结果以字符串形式返回。
+***
+```
 func main() {
 	fmt.Print("a", "b", 1, 2, 3, "c", "d", "\n")
 	fmt.Println("a", "b", 1, 2, 3, "c", "d")
@@ -48,7 +41,11 @@ func main() {
 	// 90%
 	// 数值 160 超出范围（100）
 }
-
+```
+***
+### func Errorf(format string, a ...interface{}) error
+> 功能同 Sprintf，只不过结果字符串被包装成了 error 类型。
+```
 func percent(i ...int) error {
 	for _, n := range i {
 		if n > 100 {
@@ -58,8 +55,8 @@ func percent(i ...int) error {
 	}
 	return nil
 }
-
-------------------------------------------------------------
+```
+***
 
 // Formatter 由自定义类型实现，用于实现该类型的自定义格式化过程。
 // 当格式化器需要格式化该类型的变量时，会调用其 Format 方法。
