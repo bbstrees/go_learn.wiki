@@ -1,4 +1,5 @@
 # fmt包
+## func
 ***
 ### func Print(a ...interface{}) (n int, err error) ###
 > Print 将参数列表 a 中的各个参数转换为字符串并写入到标准输出中。
@@ -58,15 +59,22 @@ func percent(i ...int) error {
 ```
 ***
 
-// Formatter 由自定义类型实现，用于实现该类型的自定义格式化过程。
-// 当格式化器需要格式化该类型的变量时，会调用其 Format 方法。
+## interface
+### type Formatter interface
+> Formatter 由自定义类型实现，用于实现该类型的自定义格式化过程。
+> 
+> 当格式化器需要格式化该类型的变量时，会调用其 Format 方法。
+```
 type Formatter interface {
 	// f 用于获取占位符的旗标、宽度、精度等信息，也用于输出格式化的结果
 	// c 是占位符中的动词
 	Format(f State, c rune)
 }
-
-// 由格式化器（Print 之类的函数）实现，用于给自定义格式化过程提供信息
+```
+***
+### type State interface
+> 由格式化器（Print 之类的函数）实现，用于给自定义格式化过程提供信息
+```
 type State interface {
 	// Formatter 通过 Write 方法将格式化结果写入格式化器中，以便输出。
 	Write(b []byte) (ret int, err error)
@@ -77,22 +85,29 @@ type State interface {
 	// Formatter 通过 Flag 方法获取占位符中的旗标[+- 0#]是否被设置。
 	Flag(c int) bool
 }
-
-// Stringer 由自定义类型实现，用于实现该类型的自定义格式化过程。
-// 当格式化器需要输出该类型的字符串格式时就会调用其 String 方法。
+```
+***
+### type Stringer interface 
+> Stringer 由自定义类型实现，用于实现该类型的自定义格式化过程。
+>
+> 当格式化器需要输出该类型的字符串格式时就会调用其 String 方法。
+```
 type Stringer interface {
 	String() string
 }
-
-// Stringer 由自定义类型实现，用于实现该类型的自定义格式化过程。
-// 当格式化器需要输出该类型的 Go 语法字符串（%#v）时就会调用其 String 方法。
+```
+***
+### type GoStringer interface
+> Stringer 由自定义类型实现，用于实现该类型的自定义格式化过程。
+>
+> 当格式化器需要输出该类型的 Go 语法字符串（%#v）时就会调用其 String 方法。
+```
 type GoStringer interface {
 	GoString() string
 }
-
-------------------------------
-
-// 示例
+```
+***
+```
 type Ustr string
 
 func (us Ustr) String() string {
@@ -143,40 +158,37 @@ func main() {
 	fmt.Printf("%#v\n", u)        // "HELLO WORLD!"
 	fmt.Printf("%d\n", u)         // 无效格式：d
 }
-
-------------------------------------------------------------
-
-// Scan 从标准输入中读取数据，并将数据用空白分割并解析后存入 a 提供
-// 的变量中（换行符会被当作空白处理），变量必须以指针传入。
-// 当读到 EOF 或所有变量都填写完毕则停止扫描。
-// 返回成功解析的参数数量。
-func Scan(a ...interface{}) (n int, err error)
-
-// Scanln 和 Scan 类似，只不过遇到换行符就停止扫描。
-func Scanln(a ...interface{}) (n int, err error)
-
-// Scanf 从标准输入中读取数据，并根据格式字符串 format 对数据进行解析，
-// 将解析结果存入参数 a 所提供的变量中，变量必须以指针传入。
-// 输入端的换行符必须和 format 中的换行符相对应（如果格式字符串中有换行
-// 符，则输入端必须输入相应的换行符）。
-// 占位符 %c 总是匹配下一个字符，包括空白，比如空格符、制表符、换行符。
-// 返回成功解析的参数数量。
-func Scanf(format string, a ...interface{}) (n int, err error)
-
-// 功能同上面三个函数，只不过从 r 中读取数据。
-func Fscan(r io.Reader, a ...interface{}) (n int, err error)
-func Fscanln(r io.Reader, a ...interface{}) (n int, err error)
-func Fscanf(r io.Reader, format string, a ...interface{}) (n int, err error)
-
-// 功能同上面三个函数，只不过从 str 中读取数据。
-func Sscan(str string, a ...interface{}) (n int, err error)
-func Sscanln(str string, a ...interface{}) (n int, err error)
-func Sscanf(str string, format string, a ...interface{}) (n int, err error)
-
-------------------------------
-
-// 示例
-
+```
+### func Scan(a ...interface{}) (n int, err error)
+> Scan 从标准输入中读取数据，并将数据用空白分割并解析后存入 a 提供的变量中（换行符会被当作空白处理），变量必须以指针传入。
+>
+> 当读到 EOF 或所有变量都填写完毕则停止扫描。
+>
+> 返回成功解析的参数数量。
+***
+### func Scanln(a ...interface{}) (n int, err error)
+> Scanln 和 Scan 类似，只不过遇到换行符就停止扫描。
+***
+### func Scanf(format string, a ...interface{}) (n int, err error)
+> Scanf 从标准输入中读取数据，并根据格式字符串 format 对数据进行解析，将解析结果存入参数 a 所提供的变量中，变量必须以指针传入。
+>
+> 输入端的换行符必须和 format 中的换行符相对应（如果格式字符串中有换行符，则输入端必须输入相应的换行符）。
+>
+> 占位符 %c 总是匹配下一个字符，包括空白，比如空格符、制表符、换行符。
+>
+> 返回成功解析的参数数量。
+***
+### func Fscan(r io.Reader, a ...interface{}) (n int, err error)
+### func Fscanln(r io.Reader, a ...interface{}) (n int, err error)
+### func Fscanf(r io.Reader, format string, a ...interface{}) (n int, err error)
+> 功能同上面三个函数，只不过从 r 中读取数据。
+***
+### func Sscan(str string, a ...interface{}) (n int, err error)
+### func Sscanln(str string, a ...interface{}) (n int, err error)
+### func Sscanf(str string, format string, a ...interface{}) (n int, err error)
+> 功能同上面三个函数，只不过从 str 中读取数据。
+***
+```
 // 对于 Scan 而言，回车视为空白
 func main() {
 	a, b, c := "", 0, false
@@ -203,18 +215,23 @@ func main() {
 	// 在终端执行后，输入 1234567true 回车
 	// 结果 1234 567 true
 }
-
-------------------------------------------------------------
-
-// Scanner 由自定义类型实现，用于实现该类型的自定义扫描过程。
-// 当扫描器需要解析该类型的数据时，会调用其 Scan 方法。
+```
+***
+### type Scanner interface
+> Scanner 由自定义类型实现，用于实现该类型的自定义扫描过程。
+>
+> 当扫描器需要解析该类型的数据时，会调用其 Scan 方法。
+```
 type Scanner interface {
 	// state 用于获取占位符中的宽度信息，也用于从扫描器中读取数据进行解析。
 	// verb 是占位符中的动词
 	Scan(state ScanState, verb rune) error
 }
-
-// 由扫描器（Scan 之类的函数）实现，用于给自定义扫描过程提供数据和信息。
+```
+***
+### type ScanState interface
+> 由扫描器（Scan 之类的函数）实现，用于给自定义扫描过程提供数据和信息。
+```
 type ScanState interface {
 	// ReadRune 从扫描器中读取一个字符，如果用在 Scanln 类的扫描器中，
 	// 则该方法会在读到第一个换行符之后或读到指定宽度之后返回 EOF。
@@ -238,10 +255,9 @@ type ScanState interface {
 	// 一个好的 ScanState 应该让 Read 直接返回相应的错误信息。
 	Read(buf []byte) (n int, err error)
 }
-
-------------------------------
-
-// 示例
+```
+***
+```
 type Ustr string
 
 func (u *Ustr) Scan(state fmt.ScanState, verb rune) (err error) {
@@ -274,3 +290,4 @@ func main() {
 	// ABC DEFG abc de
 	// 4 无效格式：x
 }
+```
