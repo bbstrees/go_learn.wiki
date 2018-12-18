@@ -1,5 +1,5 @@
 # fmt包
-
+输出、输入包，主要方法是Print、Scan类型的方法 
 ***
 ### func Print(a ...interface{}) (n int, err error) ###
 > Print 将参数列表 a 中的各个参数转换为字符串并写入到标准输出中。
