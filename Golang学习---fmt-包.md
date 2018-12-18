@@ -1,5 +1,5 @@
 # fmt包
-## func
+
 ***
 ### func Print(a ...interface{}) (n int, err error) ###
 > Print 将参数列表 a 中的各个参数转换为字符串并写入到标准输出中。
@@ -58,8 +58,6 @@ func percent(i ...int) error {
 }
 ```
 ***
-
-## interface
 ### type Formatter interface
 > Formatter 由自定义类型实现，用于实现该类型的自定义格式化过程。
 > 
